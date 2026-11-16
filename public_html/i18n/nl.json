@@ -38,6 +38,8 @@
 	"cropform-orientation": "Oriëntatie",
 	"cropform-rotate-left": "Naar links draaien",
 	"cropform-rotate-right": "Naar rechts draaien",
+	"cropform-flip-horizontal": "Spiegelen van links naar rechts",
+	"cropform-flip-vertical": "Spiegel van boven naar beneden",
 	"cropform-straighten": "Rechtzetten",
 	"cropform-straighten-auto": "Auto",
 	"cropform-straighten-increase": "Rechtzettingshoek vergroten",

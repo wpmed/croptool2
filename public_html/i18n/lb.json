@@ -13,6 +13,7 @@
 	"titleform-file-found": "Fichier fonnt.",
 	"titleform-file-not-found": "Fichier net fonnt.",
 	"original-dimensions": "Original: {{width}}×{{height}} px.",
+	"thumb-dimensions": "Miniaturbild: {{width}}×{{height}} px.",
 	"cropform-rotate-left": "No lénks dréinen",
 	"cropform-rotate-right": "No riets dréien",
 	"left": "Lénks",

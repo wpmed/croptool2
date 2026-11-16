@@ -4,6 +4,8 @@
 			"Aindriu80"
 		]
 	},
+	"upload-progress-label": "Ag uaslódáil",
+	"download-progress-label": "Ag íoslódáil an chomhaid bhunaidh",
 	"CropTool2": "CropTool2",
 	"initial-loading": "Nóiméad amháin...",
 	"logged-in": "Sínithe isteach mar",
@@ -34,6 +36,8 @@
 	"cropform-orientation": "Treoshuíomh",
 	"cropform-rotate-left": "Rothlaigh ar chlé",
 	"cropform-rotate-right": "Rothlaigh ar dheis",
+	"cropform-flip-horizontal": "Scáthánaigh ó chlé go deas",
+	"cropform-flip-vertical": "Scáthánaigh ó bharr go bun",
 	"cropform-straighten": "Dírigh",
 	"cropform-straighten-auto": "Uath",
 	"cropform-straighten-increase": "Méadaigh uillinn dhírithe",

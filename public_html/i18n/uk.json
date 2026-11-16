@@ -36,6 +36,8 @@
 	"cropform-orientation": "Орієнтація",
 	"cropform-rotate-left": "Повернути ліворуч",
 	"cropform-rotate-right": "Повернути праворуч",
+	"cropform-flip-horizontal": "Віддзеркалити зліва направо",
+	"cropform-flip-vertical": "Віддзеркалити зверху донизу",
 	"cropform-straighten": "Випрямити",
 	"cropform-straighten-auto": "Автоматично",
 	"cropform-straighten-increase": "Збільшити кут випрямлення",
