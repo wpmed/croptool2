@@ -375,6 +375,7 @@ controller('AppCtrl', ['$scope', '$http', '$timeout', '$interval', '$q', '$windo
         { code: 'fr', label: 'Français' },
         { code: 'ga', label: 'Gaeilge' },
         { code: 'gl', label: 'Galego' },
+	{ code: 'it', label: 'Italiano' },
         { code: 'ko', label: '한국어' },
         { code: 'lb', label: 'Lëtzebuergesch' },
         { code: 'mk', label: 'Македонски' },
