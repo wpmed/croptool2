@@ -10,6 +10,8 @@ interface AuthServiceInterface
 
     public function handleCallbackRequest($oauth_verifier);
 
+    public function refreshTokenCookies();
+
     public function doLogout();
 
     public function isAuthorized();

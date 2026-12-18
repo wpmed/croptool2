@@ -64,10 +64,25 @@ class OAuthConsumer implements AuthServiceInterface
     public $warnings = [];
     const INVALID_COOKIE = 'INVALID_COOKIE';
 
+    /**
+     * Lifetime of the access token cookies. Chrome and Edge cap cookie
+     * expiry at 400 days, so asking for more only pretends to be longer.
+     * The cookies are re-issued on use (refreshTokenCookies), so this is
+     * the time a user may stay away before having to log in again.
+     */
+    const COOKIE_LIFETIME = 60 * 60 * 24 * 400;
+
+    /**
+     * Whether the access token was read from the mwKey/mwSecret cookies.
+     *
+     * @var bool
+     */
+    protected $tokenFromCookie = false;
+
     public function __construct(Config $config, LoggerInterface $logger, SessionInterface $session, $keyFile, $callbackUrl)
     {
         $this->cookieDomain = $config->getCookieDomain();
-        $this->basepath = $config->get('basepath');
+        $this->basepath = (string) $config->get('basepath');
         $this->secureCookies = filter_var($config->get('secureCookies', true), FILTER_VALIDATE_BOOLEAN);
         $this->gUserAgent = $config->get('userAgent');
         $this->gConsumerKey = $config->get('consumerKey');
@@ -93,6 +108,7 @@ class OAuthConsumer implements AuthServiceInterface
             try {
                 $this->gTokenKey = Crypto::decrypt($_COOKIE['mwKey'], $this->cookieKey);
                 $this->gTokenSecret = Crypto::decrypt($_COOKIE['mwSecret'], $this->cookieKey);
+                $this->tokenFromCookie = true;
             } catch (WrongKeyOrModifiedCiphertextException $ex) {
                 $this->warnings[] = self::INVALID_COOKIE;
             }
@@ -185,37 +201,59 @@ class OAuthConsumer implements AuthServiceInterface
 
         // Save the access token
 
-        $twoYears = time() + 60 * 60 * 24 * 365 * 2;
-
         $this->gTokenKey = $token->oauth_token;
-        if (!setcookie('mwKey',
-            Crypto::encrypt($this->gTokenKey, $this->cookieKey),
-            $twoYears,
-            $this->basepath,
-            $this->cookieDomain,
-            $this->secureCookies,
-            true   // httponly
-        )) {
+        if (!$this->setTokenCookie('mwKey', $this->gTokenKey)) {
             header("HTTP/1.1 500 Internal Server Error");
             $this->logger->error('[oauth] Failed to store permanent token');
             throw new \RuntimeException('Failed to store key');
         }
 
         $this->gTokenSecret = $token->oauth_token_secret; // 40 bytes
-        if (!setcookie('mwSecret',
-            Crypto::encrypt($this->gTokenSecret, $this->cookieKey), // ~ 150 bytes
-            $twoYears,
-            $this->basepath,
-            $this->cookieDomain,
-            $this->secureCookies,
-            true   // httponly
-        )) {
+        if (!$this->setTokenCookie('mwSecret', $this->gTokenSecret)) {
             header("HTTP/1.1 500 Internal Server Error");
             $this->logger->error('[oauth] Failed to store permanent token');
             throw new \RuntimeException('Failed to store secret.');
         }
 
         $this->logger->info('[oauth] ' . $requestTokenSha1 . ': Authorization successful');
+    }
+
+    /**
+     * Re-issue the access token cookies with a fresh expiry date, so a user
+     * who keeps using CropTool is never logged out by an expiring cookie.
+     * Only applies when the token came from the cookies (not from the
+     * temporary request token kept in the session during login).
+     */
+    public function refreshTokenCookies()
+    {
+        if (!$this->tokenFromCookie || !$this->isAuthorized() || headers_sent()) {
+            return;
+        }
+
+        if (!$this->setTokenCookie('mwKey', $this->gTokenKey) ||
+            !$this->setTokenCookie('mwSecret', $this->gTokenSecret)) {
+            $this->logger->warning('[oauth] Failed to refresh the token cookies');
+        }
+    }
+
+    /**
+     * Store an encrypted access token value in an HttpOnly cookie.
+     *
+     * @param string $name
+     * @param string $value
+     * @return bool
+     */
+    protected function setTokenCookie($name, $value)
+    {
+        return setcookie(
+            $name,
+            Crypto::encrypt($value, $this->cookieKey), // ~ 150 bytes for the secret
+            time() + self::COOKIE_LIFETIME,
+            $this->basepath,
+            $this->cookieDomain,
+            $this->secureCookies,
+            true   // httponly
+        );
     }
 
     /**

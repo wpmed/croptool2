@@ -12,8 +12,12 @@ use Psr\Http\Message\ServerRequestInterface as Request;
 class AuthController
 {
 
-    public function getUser(Response $response, UserService $user)
+    public function getUser(Response $response, UserService $user, AuthServiceInterface $auth)
     {
+        // The app asks for the user on every page load, and the auth
+        // middleware has verified the token by now: extend the login.
+        $auth->refreshTokenCookies();
+
         $response->getBody()->write((string)json_encode([
             'user' =>  $user->username,
             'language' => $user->language,
