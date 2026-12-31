@@ -69,7 +69,8 @@
 	"previewform-back-btn": "Назад",
 	"previewform-upload-btn": "Загрузить",
 	"results-copy-filename": "Имя файла",
-	"results-copy-url": "URL файла",
+	"results-copy-url": "Чтобы добавить ссылку в HTML, скопируйте следующий адрес URL:",
+	"results-copy-wikitext": "Чтобы использовать файл в вики, скопируйте этот текст на страницу:",
 	"results-copy": "Скопировать",
 	"results-copied": "Скопировано",
 	"results-copy-success": "Скопировано в буфер обмена."

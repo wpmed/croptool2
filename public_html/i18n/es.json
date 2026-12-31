@@ -11,5 +11,7 @@
 	"cropform-adjustments-auto": "Auto",
 	"cropform-adjustments-reset": "Restablecer",
 	"cropform-aspect-ratio-height": "Altura de la relación de aspecto",
-	"cropform-aspect-ratio-lock": "Bloquear relación de aspecto"
+	"cropform-aspect-ratio-lock": "Bloquear relación de aspecto",
+	"results-copy-url": "Para vincular a él en HTML, copiar esta dirección URL:",
+	"results-copy-wikitext": "Para usar el archivo en una wiki, copia este texto dentro de una página:"
 }

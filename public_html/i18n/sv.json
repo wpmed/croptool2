@@ -17,5 +17,7 @@
 	"cropform-adjustments-decrease": "Minska justeringen",
 	"cropform-adjustments-compare-preview": "Håll nedtryckt för att visa bilden utan justeringar",
 	"cropform-aspect-ratio-height": "Bildförhållande höjd",
-	"cropform-aspect-ratio-lock": "Lås bildförhållande"
+	"cropform-aspect-ratio-lock": "Lås bildförhållande",
+	"results-copy-url": "För att länka till den i HTML, kopiera denna URL-adress:",
+	"results-copy-wikitext": "För att använda filen i en wiki, kopiera denna text till en sida:"
 }

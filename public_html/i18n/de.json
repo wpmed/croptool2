@@ -17,5 +17,7 @@
 	"cropform-adjustments-reset": "Zurücksetzen",
 	"cropform-aspect-ratio-height": "Höhe des Seitenverhältnisses",
 	"cropform-aspect-ratio-lock": "Seitenverhältnis sperren",
-	"cropform-aspect-ratio-unlock": "Seitenverhältnis entsperren"
+	"cropform-aspect-ratio-unlock": "Seitenverhältnis entsperren",
+	"results-copy-url": "Um in HTML auf die Datei zu verlinken, kopiere folgende URL in den Code:",
+	"results-copy-wikitext": "Um diese Datei in einem Wiki nutzen zu können, kopiere folgenden Text in eine Seite:"
 }
