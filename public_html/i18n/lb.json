@@ -33,6 +33,8 @@
 	"previewform-categories": "Kategorien",
 	"previewform-new-title-exists-confirm-overwrite": "Iwwerschreiwen",
 	"results-copy-filename": "Numm vum Fichier",
+	"results-copy-url": "Fir een HTML-Link op dëse Fichier ze maachen, kopéiert dës URL-Adress :",
+	"results-copy-wikitext": "Fir de Fichier an enger Wiki ze benotzen, kopéiert dësen Text an eng Säit:",
 	"results-copied": "Kopéiert",
 	"results-copy-success": "An den Tëschespäicher kopéiert."
 }
