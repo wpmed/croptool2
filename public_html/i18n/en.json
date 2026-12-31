@@ -110,6 +110,7 @@
     "results-success-details-short": "Review the uploaded file",
     "results-copy-filename": "File name",
     "results-copy-url": "File URL",
+    "results-copy-wikitext": "To use the file in a wiki, copy this text into a page:",
     "results-copy": "Copy",
     "results-copied": "Copied",
     "results-copy-success": "Copied to clipboard.",

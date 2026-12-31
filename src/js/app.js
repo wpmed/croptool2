@@ -1755,6 +1755,7 @@ controller('AppCtrl', ['$scope', '$http', '$timeout', '$interval', '$q', '$windo
                     $scope.newTitle :
                     $scope.currentUrlParams.title;
                 $scope.uploadResultUrl = response.imageinfo.descriptionurl;
+                $scope.uploadResultWikiText = '[[File:' + $scope.uploadResultFileName + '|thumb]]';
                 $scope.uploadResultCopied = '';
 
             } else if (response.result == 'Warning') {
