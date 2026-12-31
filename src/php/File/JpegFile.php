@@ -44,6 +44,29 @@ class JpegFile extends File implements FileInterface
         ];
     }
 
+    /**
+     * A precise crop keeps the pixels in their stored orientation (the crop
+     * coordinates are translated to it), so the result is only shown upright
+     * if the EXIF Orientation tag survives. ImageMagick rewrites that tag from
+     * its own idea of the orientation, and when its EXIF parser fails on a
+     * slightly malformed block (e.g. zeroed IFD0 entries) it thinks it is
+     * Undefined and writes 0 - turning the crop sideways. PHP's EXIF reader,
+     * which readMetadata() and the crop coordinates rely on, still finds the
+     * tag, so fall back to that.
+     */
+    static public function saveImage($im, $destPath, $srcPath)
+    {
+        if ($im->getImageOrientation() === Imagick::ORIENTATION_UNDEFINED) {
+            $exif = @exif_read_data($srcPath, 'IFD0');
+            $orientation = isset($exif['Orientation']) ? intval($exif['Orientation']) : 0;
+            if ($orientation > Imagick::ORIENTATION_TOPLEFT) {
+                $im->setImageOrientation($orientation);
+            }
+        }
+
+        return parent::saveImage($im, $destPath, $srcPath);
+    }
+
     public function crop($srcPath, $destPath, $method, $coords, $rotation, $brightness, $contrast, $saturation, $flipHorizontal = false, $flipVertical = false)
     {
         if ($method === 'precise') {
