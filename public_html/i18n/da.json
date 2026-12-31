@@ -4,6 +4,8 @@
 			"Peterleth"
 		]
 	},
+	"upload-progress-label": "Uploader",
+	"download-progress-label": "Downloader originalfilen",
 	"CropTool2": "CropTool2",
 	"initial-loading": "Vent et øjeblik...",
 	"logged-in": "Logget ind som",
@@ -34,6 +36,8 @@
 	"cropform-orientation": "Orientering",
 	"cropform-rotate-left": "Rotér til venstre",
 	"cropform-rotate-right": "Rotér til højre",
+	"cropform-flip-horizontal": "Spejlvend fra venstre mod højre",
+	"cropform-flip-vertical": "Spejl top til bund",
 	"cropform-straighten": "Ret op",
 	"cropform-straighten-auto": "Auto",
 	"cropform-straighten-increase": "Øg opretningsvinkel",
@@ -76,6 +80,10 @@
 	"cropform-aspect-ratio-unlock": "Lås billedformatet op",
 	"cropping-progress": "Vent venligst mens der beskæres...",
 	"previewform-lossless-crop-performed": "Tabsfri beskæring fuldført.",
+	"previewform-lossless-explanation": "Tabsfri tilstand kan indeholde et par ekstra pixels.",
+	"previewform-precise-crop-performed": "Der blev udført en præcis beskæring.",
+	"previewform-overwrite-policy": "Konsultér <a href=\"{{url}}\" target=\"_blank\" rel=\"noopener\">COM:CROP</a> før overskrivning.",
+	"previewform-overwrite-policy-help": "Overskriv kun mindre forbedringer. Upload væsentlige eller omstridte ændringer som en ny fil.",
 	"previewform-removed-border": "Jeg har fjernet kanten",
 	"previewform-removed-watermark": "Jeg har fjernet vandmærket",
 	"previewform-overwrite": "Overskriv",

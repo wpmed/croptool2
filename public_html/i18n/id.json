@@ -1,0 +1,39 @@
+{
+	"@metadata": {
+		"authors": [
+			"HyperAnd"
+		]
+	},
+	"upload-progress-label": "Mengunggah",
+	"CropTool2": "CropTool2",
+	"logout": "Keluar log",
+	"app-language": "Bahasa",
+	"footer-tutorial": "Tutorial",
+	"footer-report-issues": "Laporkan masalah",
+	"loginform-blurb": "CropTool2 adalah alat untuk memotong gambar (berkas JPG, PNG, GIF, SVG, WebP, PDF, TIFF, atau DjVu) di situs Wikimedia. <a href=\"{{url}}\" target=\"_blank\" rel=\"noopener\">Pelajari lebih lanjut</a>.",
+	"loginform-help": "Untuk menggunakan CropTool2, Anda perlu menghubungkannya ke akun Wikimedia Anda. Proses ini aman dan kata sandi Anda tidak akan diberikan kepada CropTool2.",
+	"loginform-submit-button": "Hubungkan",
+	"left": "Kiri",
+	"top": "Atas",
+	"width": "Lebar",
+	"height": "Tinggi",
+	"cropform-value-increase": "Tingkatkan nilai",
+	"cropform-value-decrease": "Turunkan nilai",
+	"page": "Halaman",
+	"cropform-method": "Metode pemotongan",
+	"cropform-method-lossless": "Nirhilang",
+	"cropform-help": "Bantuan",
+	"cropform-rotation": "Rotasi",
+	"cropform-aspect-ratio-free": "Bebas",
+	"cropform-aspect-ratio-keep": "Asli",
+	"cropform-aspect-ratio-square": "Persegi",
+	"cropform-brightness": "Kecerahan",
+	"cropform-contrast": "Kontras",
+	"cropform-saturation": "Saturasi",
+	"cropform-adjustments-auto": "Otomatis",
+	"previewform-back-btn": "Kembali",
+	"previewform-upload-btn": "Unggah",
+	"results-copy": "Salin",
+	"results-copied": "Tersalin",
+	"results-copy-success": "Disalin ke papan klip."
+}
