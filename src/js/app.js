@@ -1489,6 +1489,13 @@ controller('AppCtrl', ['$scope', '$http', '$timeout', '$interval', '$q', '$windo
 
     $scope.openFile = function(updateHistory) {
 
+        // The title form already shows "File not found." for a file known not
+        // to exist; fetching it anyway would only repeat that in an alert.
+        if (updateHistory !== false && $scope.currentUrlParams &&
+            $scope.exists[$scope.currentUrlParams.site + ':' + $scope.currentUrlParams.title] === false) {
+            return;
+        }
+
         if (updateHistory === false) {
             $scope.currentUrlParams = {
                 site: getParameterByName('site'),
